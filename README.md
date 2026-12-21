@@ -31,17 +31,13 @@ public/              static assets served by dedicated routes
   robots.txt         crawler rules
 ```
 
-## Build and run
-
-You need Zig 0.17.1. From this folder:
-
 ```sh
 zig build            # fetches zynk and compiles the site
 zig build run        # build and serve on http://localhost:3000
 ```
 
-The binary is `zig-out/bin/my-site` and can be run directly. It serves `views/` and
-`public/` relative to the directory it is launched from, so all of these work:
+The binary is `zig-out/bin/my-site` and can also be run directly. It serves `views/`
+and `public/` relative to the directory it is launched from, so all of these work:
 
 ```sh
 cd www && ./zig-out/bin/my-site     # from the project root

@@ -269,12 +269,6 @@ fn sitemap(ctx: *zynk.Context) !void {
         try appendSitemapUrl(&out, arena, host, try ctx.url(name, &.{}));
     }
 
-    const post_ids = [_][]const u8{ "1", "2" };
-    for (post_ids) |id| {
-        const path = try ctx.url("blog-post", &.{.{ .name = "id", .value = id }});
-        try appendSitemapUrl(&out, arena, host, path);
-    }
-
     try out.appendSlice(arena, "</urlset>\n");
 
     _ = try ctx.response.contentType("application/xml; charset=utf-8");

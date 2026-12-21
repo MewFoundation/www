@@ -21,4 +21,8 @@ pub fn build(b: *std.Build) void {
         }),
     });
     b.installArtifact(exe);
+
+    const run_cmd = b.addRunArtifact(exe);
+    const run_step = b.step("run", "Run the site");
+    run_step.dependOn(&run_cmd.step);
 }
